@@ -1,0 +1,24 @@
+name: Build iPhone simulator app
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the iPhone simulator
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+          xcodebuild -project ios/KareemTube.xcodeproj -target KareemTube -sdk iphonesimulator -configuration Debug ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/ios-build" build
+          test -x "$RUNNER_TEMP/ios-build/KareemTube.app/KareemTube"
+          ditto -c -k --keepParent "$RUNNER_TEMP/ios-build/KareemTube.app" "$RUNNER_TEMP/KareemTube-iPhone-Simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KareemTube-iPhone-Simulator
+          path: ${{ runner.temp }}/KareemTube-iPhone-Simulator.zip
+          retention-days: 7
