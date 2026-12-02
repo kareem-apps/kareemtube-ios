@@ -15,4 +15,21 @@ final class DownloadFlowTests: XCTestCase {
         download.tap()
         XCTAssertTrue(app.staticTexts["Enter a direct HTTPS media link."].waitForExistence(timeout: 5))
     }
+
+    func testSaveDirectVideo() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let link = app.textFields["Direct video or audio link"]
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        link.tap()
+        link.typeText("https://raw.githubusercontent.com/kareem-apps/kareemtube-ios/main/ios/KareemTubeUITests/fixture.mp4")
+        app.buttons["Download"].tap()
+        XCTAssertTrue(app.staticTexts["File saved."].waitForExistence(timeout: 30))
+        let file = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "fixture-")).firstMatch
+        XCTAssertTrue(file.exists)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(file.waitForExistence(timeout: 10))
+    }
 }
