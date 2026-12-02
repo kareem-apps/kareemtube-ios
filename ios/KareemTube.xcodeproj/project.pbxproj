@@ -25,8 +25,8 @@
         A00000000000000000000014 = {isa = PBXBuildFile; fileRef = A00000000000000000000013; };
         A00000000000000000000015 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000014); runOnlyForDeploymentPostprocessing = 0; };
         A00000000000000000000016 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000017, A00000000000000000000018); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-        A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.kareem.tube.ios.uitests; SWIFT_VERSION = 5.0; TEST_TARGET_NAME = KareemTube; }; name = Debug; };
-        A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.kareem.tube.ios.uitests; SWIFT_VERSION = 5.0; TEST_TARGET_NAME = KareemTube; }; name = Release; };
+        A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = KareemTubeUITests; PRODUCT_BUNDLE_IDENTIFIER = com.kareem.tube.ios.uitests; SWIFT_VERSION = 5.0; TEST_TARGET_NAME = KareemTube; }; name = Debug; };
+        A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = KareemTubeUITests; PRODUCT_BUNDLE_IDENTIFIER = com.kareem.tube.ios.uitests; SWIFT_VERSION = 5.0; TEST_TARGET_NAME = KareemTube; }; name = Release; };
         A00000000000000000000019 = {isa = PBXTargetDependency; target = A00000000000000000000004; targetProxy = A0000000000000000000001A; };
         A0000000000000000000001A = {isa = PBXContainerItemProxy; containerPortal = A00000000000000000000001; proxyType = 1; remoteGlobalIDString = A00000000000000000000004; remoteInfo = KareemTube; };
     };
