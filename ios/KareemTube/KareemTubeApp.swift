@@ -132,11 +132,16 @@ final class Downloads: NSObject, ObservableObject, URLSessionDownloadDelegate {
             finish(t("The server rejected the download.", "السيرفر رفض التنزيل."))
             return
         }
-        let name = ((response.suggestedFilename ?? "media") as NSString).lastPathComponent
+        let candidates = [response.suggestedFilename, response.url?.lastPathComponent].compactMap { $0 }
+        let mediaName = candidates.first { filename in
+            let ext = (filename as NSString).pathExtension.lowercased()
+            guard let type = UTType(filenameExtension: ext) else { return false }
+            return type.conforms(to: .audio) || type.conforms(to: .movie)
+        }
+        let name = ((mediaName ?? response.suggestedFilename ?? "media") as NSString).lastPathComponent
         let ext = (name as NSString).pathExtension.lowercased()
         let mime = response.mimeType?.lowercased() ?? ""
-        let extensionType = UTType(filenameExtension: ext)
-        let isMedia = extensionType?.conforms(to: .audio) == true || extensionType?.conforms(to: .movie) == true
+        let isMedia = mediaName != nil
         guard mime.hasPrefix("video/") || mime.hasPrefix("audio/") ||
                 (mime == "application/octet-stream" && isMedia) else {
             finish(t("This link did not return a video or audio file.", "الرابط ده ما رجّعش ملف فيديو أو صوت."))

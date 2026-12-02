@@ -25,7 +25,10 @@ final class DownloadFlowTests: XCTestCase {
         link.tap()
         link.typeText("https://raw.githubusercontent.com/kareem-apps/kareemtube-ios/main/ios/KareemTubeUITests/fixture.mp4")
         app.buttons["Download"].tap()
-        XCTAssertTrue(app.staticTexts["File saved."].waitForExistence(timeout: 30))
+        guard app.staticTexts["File saved."].waitForExistence(timeout: 45) else {
+            XCTFail("Download did not save. Visible labels: " + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | "))
+            return
+        }
         let file = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "fixture-")).firstMatch
         XCTAssertTrue(file.exists)
         app.terminate()

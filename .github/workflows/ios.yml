@@ -6,8 +6,8 @@ permissions:
   contents: read
 jobs:
   simulator:
-    runs-on: macos-26
-    timeout-minutes: 10
+    runs-on: macos-15-intel
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Build for the iPhone simulator
@@ -22,9 +22,9 @@ jobs:
           name: KareemTube-iPhone-Simulator
           path: ${{ runner.temp }}/KareemTube-iPhone-Simulator.zip
           retention-days: 7
-      - name: Test app launch and invalid link on iPhone
+      - name: Run KareemTube UI tests on iPhone
         run: |
-          device="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in reversed(list(json.load(sys.stdin)["devices"].values())) for d in ds if d["name"].startswith("iPhone")))' )"
+          device="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if d["name"].startswith("iPhone")))' )"
           xcodebuild -project ios/KareemTube.xcodeproj -scheme KareemTube -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/iPhoneTests.xcresult" test
       - uses: actions/upload-artifact@v4
         if: always()
